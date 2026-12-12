@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elysia60 · 把 AI 嵌进真实工作流</title>
+<meta name="description" content="Elysia60 的项目作品页：数据采集、量化研究、Agent 技能库；强调可核验证据与真实局限。">
+<style>
+:root{--bg:#0b1018;--panel:#141b27;--line:#253041;--ink:#e9eef7;--muted:#94a3b8;--accent:#7dd3fc;--good:#43d6a5;--warn:#f2b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei",system-ui,sans-serif;line-height:1.7}
+a{color:var(--accent)}.wrap{max-width:1080px;margin:0 auto;padding:44px 20px 70px}
+.kicker{color:var(--accent);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:38px;line-height:1.2;margin:10px 0 12px;letter-spacing:.02em}
+.lead{color:var(--muted);font-size:16px;max-width:800px}
+.badges{margin-top:14px}.badge{display:inline-block;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 11px;font-size:12px;margin:0 7px 7px 0}
+.actions{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:9px 14px;border-radius:9px;background:var(--accent);color:#06121f;text-decoration:none;font-weight:700;font-size:13px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:400}
+h2{font-size:20px;margin:44px 0 14px;border-left:4px solid var(--accent);padding-left:11px}
+.pipeline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.node{background:#0f1622;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;min-width:112px}.node small{color:var(--muted)}
+.arrow{color:var(--muted)}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.case.rev{grid-template-columns:.85fr 1.15fr}.case.rev .media{order:2}
+.media img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#0b1018}
+.media .cap{color:var(--muted);font-size:12px;margin-top:6px}
+.tag{color:var(--accent);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.case h3{font-size:20px;margin:6px 0 8px}.case p{color:var(--muted);font-size:14px;margin:8px 0}
+.metrics{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0}.metric b{display:block;font-size:22px}.metric span{color:var(--muted);font-size:12px}
+ul.details{color:var(--muted);font-size:13px;padding-left:18px;margin:8px 0 0}ul.details li{margin:5px 0}
+.code{background:#0f1622;border:1px solid var(--line);border-radius:10px;padding:12px;color:#c9d5e6;font-family:Consolas,monospace;font-size:12px;overflow:auto}
+.note{background:#0f1622;border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:14px}
+footer{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:760px){.case,.case.rev{grid-template-columns:1fr}.case.rev .media{order:0}h1{font-size:29px}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <div class="kicker">Elysia60 · Portfolio</div>
+  <h1>把 AI 嵌进真实工作流</h1>
+  <p class="lead">不是三个孤立的“作品”：<b>采集 → 清洗 → 信号/结论 → 报告 → 验证</b> 是同一条链路。
+  萤火是复杂逻辑的验证沙盘，CSQAQ 是数据采集与产品化的触手，AI Skills 是底层方法。</p>
+  <div class="badges">
+    <span class="badge">市场营销 · 大专 2026</span><span class="badge">AI 应用 / 数据运营方向</span>
+    <span class="badge">珠海 / 深圳可面</span><span class="badge">可即时到岗</span>
+  </div>
+  <div class="actions">
+    <a class="btn" href="https://github.com/Elysia60">GitHub 主页</a>
+    <a class="btn ghost" href="https://github.com/Elysia60/firefly-quant">萤火仓库</a>
+    <a class="btn ghost" href="https://github.com/Elysia60/csqaq-monitor">CSQAQ 仓库</a>
+    <a class="btn ghost" href="https://github.com/Elysia60/ai-skills">AI Skills 仓库</a>
+  </div>
+</header>
+
+<h2>一条主线</h2>
+<div class="pipeline">
+  <div class="node">采集<br><small>官方源 / 数据湖</small></div><div class="arrow">→</div>
+  <div class="node">清洗 & 结构化<br><small>SQLite / 去重 / 归档</small></div><div class="arrow">→</div>
+  <div class="node">信号 / 结论<br><small>规则 + 统计审计</small></div><div class="arrow">→</div>
+  <div class="node">报告 & 看板<br><small>日报 / HTML / 通知</small></div><div class="arrow">→</div>
+  <div class="node">验证<br><small>单测 / 回放 / 判卷</small></div>
+</div>
+
+<h2>项目一：萤火 · A 股研究系统</h2>
+<section class="case">
+  <div>
+    <div class="tag">量化 / 数据 / 研究</div>
+    <h3>会给自己判卷的风险监控系统</h3>
+    <p>数据湖 → 信号 → 结论注册表 → 每日决策简报。不是荐股，是把“结论必须可对账、失败也要留档”做成工程。</p>
+    <div class="metrics">
+      <div class="metric"><b>286</b><span>本机单测通过（2026-12-05）</span></div>
+      <div class="metric"><b>11.7M</b><span>CNEquity 行数（README）</span></div>
+      <div class="metric"><b>126s</b><span>全链路实测（README）</span></div>
+    </div>
+    <ul class="details">
+      <li>结论注册表：正反结论都入册，带反方陈述 / DSR / PBO 试验计数</li>
+      <li>每日 15:40 自动产出决策简报；控制回撤优先于收益叙事</li>
+      <li>局限：单机研究系统，未接实盘/分布式；收益未跑赢基准（如实写）</li>
+    </ul>
+    <p><a href="https://github.com/Elysia60/firefly-quant">查看仓库与运行说明 →</a></p>
+  </div>
+  <div class="media"><img src="shots/firefly.png" alt="萤火看板截图"><div class="cap">萤火本机看板截图（2026-12-11 运行）</div></div>
+</section>
+
+<h2>项目二：CSQAQ · CS2 饰品市场监控</h2>
+<section class="case rev">
+  <div class="media"><img src="shots/csqaq-top.png" alt="CSQAQ 看板顶部截图"><div class="cap">CSQAQ 本机面板顶部（2026-12-12 运行）</div></div>
+  <div>
+    <div class="tag">数据采集 / 信号 / 产品化</div>
+    <h3>把游戏饰品数据变成每天可执行的结论</h3>
+    <p>采集 → SQLite（WAL/幂等）→ 信号与周期 → 日报/HTML 面板 → 原始 JSON 归档。零第三方依赖为主，异常有降级边界。</p>
+    <div class="metrics">
+      <div class="metric"><b>236</b><span>本机单测通过（2026-12-05）</span></div>
+      <div class="metric"><b>每日</b><span>快照 + 日报 + 面板</span></div>
+      <div class="metric"><b>C1</b><span>原始 JSON 归档（gz+sha256）</span></div>
+    </div>
+    <ul class="details">
+      <li>日报/看板/原始归档链路完整；接口失败会降级并记录</li>
+      <li>局限：单一数据源，反爬/接口变化会降级；未做高并发压测</li>
+    </ul>
+    <p><a href="https://github.com/Elysia60/csqaq-monitor">查看仓库与运行说明 →</a></p>
+  </div>
+</section>
+
+<h2>项目三：AI Skills · 可复用技能库</h2>
+<section class="case">
+  <div>
+    <div class="tag">Agent / 工程效率 / 规范</div>
+    <h3>把“怎么用 AI”沉淀成可安装的 skill</h3>
+    <p>12 个单一职责 skill，按能力域 / 交付域 / 工程域组织；声明式规范 + 多端同步脚本，含安全审计与多 Agent 运维。</p>
+    <div class="metrics">
+      <div class="metric"><b>12</b><span>单一职责 skill</span></div>
+      <div class="metric"><b>3</b><span>能力域 / 交付域 / 工程域</span></div>
+      <div class="metric"><b>166</b><span>本机测试通过（2026-12-05）</span></div>
+    </div>
+    <ul class="details">
+      <li>声明式规范 + 同步脚本，多宿主可用</li>
+      <li>局限：本质是规范与工作流，不涉及大模型训练/推理底层（如实写）</li>
+    </ul>
+    <p><a href="https://github.com/Elysia60/ai-skills">查看仓库与说明 →</a></p>
+  </div>
+  <div class="media">
+    <div class="code">$ git clone https://github.com/Elysia60/ai-skills.git<br>
+$ cp -r ai-skills/*/* ~/.agents/skills/</div>
+    <div class="cap">安装方式：复制到 agent skills 目录；每个 skill 独立可用，也可按域组合。</div>
+  </div>
+</section>
+
+<h2>给技术面试官：可核验的部分</h2>
+<div class="note">
+  <p><b>测试与证据</b>：csqaq <b>236</b> 单测、萤火 <b>286</b> 单测（2026-12-05 本机实测）；ai-skills <b>166</b> 测试。所有结论以文件/命令可复核，不靠口头吹。</p>
+  <p><b>工程习惯</b>：SQLite WAL / 幂等 upsert、原始数据归档（gz+sha256）、日报/看板自动生成、异常降级、结论台账（含反方陈述）。</p>
+  <p><b>我知道的局限</b>：目前都是<b>个人项目 + 单机部署</b>，没有真实并发用户、没有团队协作/云上高可用；萤火收益未跑赢基准，定位是风险监控与研究基座。下一步是补部署、压测、协作证据，而不是把局限藏起来。</p>
+</div>
+
+<footer>
+  <p>数据来自项目仓库与本机实测，标了日期；本页为静态作品页，不构成投资建议。联系：<a href="https://github.com/Elysia60">GitHub @Elysia60</a></p>
+  <p>本站源码：<a href="https://github.com/Elysia60/Elysia60.github.io">github.com/Elysia60/Elysia60.github.io</a></p>
+</footer>
+</div></body></html>
